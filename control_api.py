@@ -68,8 +68,7 @@ def health():
 
 
 @app.get("/api/playback")
-def playback(authorization: str | None = Header(default=None), response: Response = None):
+def playback(response: Response, authorization: str | None = Header(default=None)):
     _authorize(authorization)
-    if response is not None:
-        response.headers["Cache-Control"] = "no-store"
+    response.headers["Cache-Control"] = "no-store"
     return _read_state()
